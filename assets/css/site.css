@@ -576,17 +576,20 @@ body::after {
   background-size: 160px 160px;
 }
 
-@media (min-width: 961px) and (max-width: 1360px) {
-  .bar__date { display: none; }
-}
-@media (min-width: 961px) and (max-width: 1200px) {
+.bar__date { display: none; }
+.bar__cta { gap: 0.6rem; }
+.bar__cta .btn--sm { padding-inline: 0.95rem; }
+
+@media (max-width: 1360px) {
   .bar { gap: 1.25rem; }
-  .nav { gap: 0.85rem; }
-}
-@media (min-width: 961px) and (max-width: 1100px) {
-  .bar { gap: 1rem; }
-  .nav { gap: 0.75rem; }
+  .nav { gap: 0.9rem; }
   .btn__extra { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+}
+
+@media (min-width: 961px) and (max-width: 1180px) {
+  .nav, .bar__cta { display: none; }
+  .menu-btn { display: flex; margin-left: auto; }
+  .mobile-menu { display: flex; }
 }
 
 @media (max-width: 1024px) {
