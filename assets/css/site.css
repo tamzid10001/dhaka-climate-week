@@ -458,7 +458,7 @@ body.menu-open .logo__dark { opacity: 0; }
 .speaker__link:hover .arw { transform: translateX(4px); }
 
 /* Team: thumbnail rows on smaller screens; on wide screens both groups share one five-column grid, two columns and three,
-   with room for three rows of portraits (the management team runs to eight). */
+   with room for four rows of portraits (the management team runs to ten). */
 .team-blocks { --team-gap: clamp(1rem, 2.2vw, 2rem); display: grid; gap: clamp(2.75rem, 5vw, 3.5rem); }
 .team-block { min-width: 0; }
 .team-block__label { color: var(--accent); padding-bottom: 1rem; margin-bottom: clamp(1.5rem, 2.5vw, 2rem); border-bottom: 1px solid var(--rule); }
@@ -474,19 +474,12 @@ body.menu-open .logo__dark { opacity: 0; }
 @media (min-width: 600px) {
   .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-/* Both groups subgrid the same columns and rows, so the label rules and each row of portraits line up across them. */
+@media (min-width: 900px) {
+  .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Both groups stack full-width on the same five columns, so portraits line up between them. */
 @media (min-width: 1100px) {
-  .team-blocks {
-    --team-row-gap: clamp(2rem, 3vw, 2.5rem);
-    grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--team-row-gap) var(--team-gap);
-  }
-  .team-block { display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; grid-row: span 4; }
-  .team-block--advisory { grid-column: span 2; }
-  .team-block--management { grid-column: span 3; }
-  .team-block__label { grid-column: 1 / -1; margin-bottom: 0; }
-  .team-grid { grid-column: 1 / -1; grid-row: span 3; gap: var(--team-row-gap) var(--team-gap); }
-  .team-block--advisory .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-columns: subgrid; grid-template-rows: subgrid; }
-  .team-block--management .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-columns: subgrid; grid-template-rows: subgrid; }
+  .team-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(2rem, 3vw, 2.5rem) var(--team-gap); }
   .person { flex-direction: column; align-items: flex-start; gap: 1rem; }
   .person__photo { width: min(100%, 12rem); border-radius: var(--r-person); }
 }
@@ -583,17 +576,20 @@ body::after {
   background-size: 160px 160px;
 }
 
-@media (min-width: 961px) and (max-width: 1360px) {
-  .bar__date { display: none; }
-}
-@media (min-width: 961px) and (max-width: 1200px) {
+.bar__date { display: none; }
+.bar__cta { gap: 0.6rem; }
+.bar__cta .btn--sm { padding-inline: 0.95rem; }
+
+@media (max-width: 1360px) {
   .bar { gap: 1.25rem; }
-  .nav { gap: 0.85rem; }
-}
-@media (min-width: 961px) and (max-width: 1100px) {
-  .bar { gap: 1rem; }
-  .nav { gap: 0.75rem; }
+  .nav { gap: 0.9rem; }
   .btn__extra { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+}
+
+@media (min-width: 961px) and (max-width: 1180px) {
+  .nav, .bar__cta { display: none; }
+  .menu-btn { display: flex; margin-left: auto; }
+  .mobile-menu { display: flex; }
 }
 
 @media (max-width: 1024px) {
