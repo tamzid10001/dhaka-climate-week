@@ -474,20 +474,12 @@ body.menu-open .logo__dark { opacity: 0; }
 @media (min-width: 600px) {
   .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-/* Both groups subgrid the same columns and rows, so the label rules and each row of portraits line up across them. */
+@media (min-width: 900px) {
+  .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Both groups stack full-width on the same five columns, so portraits line up between them. */
 @media (min-width: 1100px) {
-  .team-blocks {
-    --team-row-gap: clamp(2rem, 3vw, 2.5rem);
-    grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--team-row-gap) var(--team-gap);
-  }
-  .team-block { display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; grid-row: span 4; }
-  .team-block--advisory { grid-column: span 2; }
-  .team-block--management { grid-column: span 3; }
-  .team-block__label { grid-column: 1 / -1; margin-bottom: 0; }
-  .team-grid { grid-column: 1 / -1; grid-row: span 3; gap: var(--team-row-gap) var(--team-gap); }
-  .team-block--advisory .person--end:nth-child(odd) { grid-column: 2; }
-  .team-block--advisory .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-columns: subgrid; grid-template-rows: subgrid; }
-  .team-block--management .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-columns: subgrid; grid-template-rows: subgrid; }
+  .team-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(2rem, 3vw, 2.5rem) var(--team-gap); }
   .person { flex-direction: column; align-items: flex-start; gap: 1rem; }
   .person__photo { width: min(100%, 12rem); border-radius: var(--r-person); }
 }
