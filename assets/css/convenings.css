@@ -10,7 +10,8 @@ body.modal-open { overflow: hidden; }
   --rule-strong: rgb(14 27 21 / 0.42);
   --surface: var(--moon);
   width: min(100% - 2rem, 68rem);
-  max-height: min(100% - 2rem, 56rem);
+  max-height: min(100vh - 2rem, 56rem);
+  max-height: min(100dvh - 2rem, 56rem);
   margin: auto;
   padding: 0;
   border: 0;
@@ -34,7 +35,8 @@ body.modal-open { overflow: hidden; }
   display: flex;
   flex-direction: column;
   gap: clamp(1.5rem, 3vw, 2.5rem);
-  max-height: inherit;
+  max-height: min(100vh - 2rem, 56rem);
+  max-height: min(100dvh - 2rem, 56rem);
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: clamp(1.25rem, 4vw, 3.5rem);
