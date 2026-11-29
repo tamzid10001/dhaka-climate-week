@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="assets/css/site.css" />
   <link rel="stylesheet" href="assets/css/motion.css" />
   <link rel="stylesheet" href="assets/css/world.css" />
+  <link rel="stylesheet" href="assets/css/convenings.css" />
   <script type="importmap">{ "imports": { "three": "./assets/vendor/three/three.module.min.js" } }</script>
   <script>
     (function () {
@@ -113,7 +114,7 @@
         <a href="#about" data-nav>About</a>
         <a href="#themes" data-nav>Themes</a>
         <a href="#agenda" data-nav>Programme</a>
-        <a href="pre-convening/">Pre-convenings</a>
+        <a href="#pre-convenings" data-convenings aria-haspopup="dialog">Pre-convenings</a>
         <a href="#speakers" data-nav>Speakers</a>
         <a href="#team" data-nav>Team</a>
         <a href="#partners" data-nav>Partners</a>
@@ -136,7 +137,7 @@
       <a href="#about">About</a>
       <a href="#themes">Themes</a>
       <a href="#agenda">Programme</a>
-      <a href="pre-convening/">Pre-convenings</a>
+      <a href="#pre-convenings" data-convenings aria-haspopup="dialog">Pre-convenings</a>
       <a href="#speakers">Speakers</a>
       <a href="#team">Team</a>
       <a href="#partners">Partners</a>
@@ -797,7 +798,7 @@
           <p><a href="#about">About</a></p>
           <p><a href="#themes">Themes</a></p>
           <p><a href="#agenda">Programme</a></p>
-          <p><a href="pre-convening/">Pre-convenings</a></p>
+          <p><a href="#pre-convenings" data-convenings aria-haspopup="dialog">Pre-convenings</a></p>
           <p><a href="#speakers">Speakers</a></p>
           <p><a href="#team">Team</a></p>
           <p><a href="#partners">Partners</a></p>
@@ -823,6 +824,92 @@
       </div>
     </div>
   </footer>
+
+  <dialog class="conv-modal" id="pre-convenings" aria-labelledby="conv-title">
+    <div class="conv-modal__panel">
+      <div class="conv-modal__top">
+        <span class="kicker">Road to DCW 2027</span>
+        <button type="button" class="conv-modal__close" data-convenings-close aria-label="Close pre-convenings">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="conv-modal__head">
+        <h2 class="display h-sec" id="conv-title">Pre-convenings: <em>conversations that shape the week</em></h2>
+        <p class="lede">Ahead of Dhaka Climate Week 2027, we are hosting a series of focused pre-convenings that bring together the people and ideas shaping climate action in Bangladesh, under the theme “From Frontline to Frontrunner.”</p>
+      </div>
+
+      <div class="conv-list">
+        <details class="conv" open>
+          <summary class="conv__summary">
+            <span class="conv__index">Convening 01</span>
+            <span class="conv__title display">Road to DCW 2027: Fireside Chat</span>
+            <span class="conv__meta">18 October 2026 · Crowne Plaza Dhaka Gulshan</span>
+            <span class="conv__toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="conv__body">
+            <div class="conv__text">
+              <p>On 18 October 2026, Dhaka Climate Week hosted a pre-convening at Crowne Plaza Dhaka Gulshan, bringing together 40 young climate leaders, youth-led organisations and advisors from the climate, environmental and humanitarian sectors.</p>
+              <p>The dialogue focused on strengthening cross-sector collaboration, identifying shared challenges and exploring opportunities for partnerships to accelerate locally driven climate solutions ahead of Dhaka Climate Week 2027, under the theme “From Frontline to Frontrunner.”</p>
+              <p>Participants shared lessons from community-led adaptation, climate education and disaster response, and discussed how youth organisations can move beyond one-off projects towards long-term, trusted partnerships. Recurring themes included access to climate finance for youth-led initiatives, stronger networks for sharing knowledge and resources, and a more meaningful role for young people in policy dialogue.</p>
+              <p>The insights gathered in the room will feed directly into the programme design of Dhaka Climate Week 2027, ensuring the voices of those working on the frontline help set the agenda.</p>
+            </div>
+            <dl class="conv__facts">
+              <div><dt>Format</dt><dd>Fireside chat &amp; open dialogue</dd></div>
+              <div><dt>Participants</dt><dd>40 young climate leaders &amp; advisors</dd></div>
+              <div><dt>Sectors</dt><dd>Climate, environmental &amp; humanitarian</dd></div>
+            </dl>
+            <ul class="conv__gallery" aria-label="Photos from the Fireside Chat">
+              <li class="is-wide"><img src="assets/convenings/fireside/dsc04173.jpg" alt="Five panellists seated on stage during the Road to DCW 2027 Fireside Chat" width="1600" height="1204" loading="lazy" decoding="async"></li>
+              <li><img src="assets/convenings/fireside/dsc04131.jpg" alt="Laptop screen showing the Road to DCW 2027 Fireside Chat title slide" width="1600" height="1204" loading="lazy" decoding="async"></li>
+              <li><img src="assets/convenings/fireside/dsc04117.jpg" alt="Young climate leaders listening from the audience" width="1600" height="1204" loading="lazy" decoding="async"></li>
+              <li><img src="assets/convenings/fireside/dsc04145.jpg" alt="A participant asking a question into a microphone" width="1600" height="1204" loading="lazy" decoding="async"></li>
+              <li><img src="assets/convenings/fireside/dsc04120.jpg" alt="Participants seated at round tables in the Crowne Plaza ballroom" width="1600" height="1204" loading="lazy" decoding="async"></li>
+              <li class="is-wide"><img src="assets/convenings/fireside/dsc04128.jpg" alt="A participant in a green kurta speaking during the open dialogue" width="1600" height="1204" loading="lazy" decoding="async"></li>
+              <li><img src="assets/convenings/fireside/dsc04147.jpg" alt="A participant sharing remarks from his table" width="1600" height="1204" loading="lazy" decoding="async"></li>
+              <li><img src="assets/convenings/fireside/dsc04177.jpg" alt="Attendees listening intently to the panel" width="1600" height="1204" loading="lazy" decoding="async"></li>
+              <li><img src="assets/convenings/fireside/dsc04181.jpg" alt="Three speakers in conversation in front of the projection screen" width="1600" height="1204" loading="lazy" decoding="async"></li>
+              <li><img src="assets/convenings/fireside/dsc04188.jpg" alt="Two attendees in conversation after the session" width="1600" height="900" loading="lazy" decoding="async"></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="conv">
+          <summary class="conv__summary">
+            <span class="conv__index">Convening 02</span>
+            <span class="conv__title display">Bridging Policy, Capital &amp; Climate Innovation</span>
+            <span class="conv__meta">Climate finance dialogue</span>
+            <span class="conv__toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="conv__body">
+            <div class="conv__text">
+              <p>Mapping Bangladesh's climate finance market and shaping the wider Dhaka Climate Week dialogue.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const convModal = document.getElementById('pre-convenings');
+    function openConvenings() {
+      if (convModal.open) return;
+      convModal.showModal();
+      document.body.classList.add('modal-open');
+    }
+    convModal.addEventListener('close', () => {
+      document.body.classList.remove('modal-open');
+      if (location.hash === '#pre-convenings') history.replaceState(null, '', location.pathname + location.search);
+    });
+    document.querySelectorAll('[data-convenings]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      openConvenings();
+    }));
+    convModal.querySelector('[data-convenings-close]').addEventListener('click', () => convModal.close());
+    convModal.addEventListener('click', e => { if (e.target === convModal) convModal.close(); });
+    if (location.hash === '#pre-convenings') openConvenings();
+  </script>
 
   <script>
     const header = document.getElementById('header');
