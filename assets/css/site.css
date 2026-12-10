@@ -500,7 +500,7 @@ body.menu-open .logo__dark { opacity: 0; }
 .speaker__link:hover .arw { transform: translateX(4px); }
 
 /* Team: thumbnail rows on smaller screens; on wide screens both groups share one five-column grid, two columns and three,
-   with room for four rows of portraits (the management team runs to ten). */
+   with room for four rows of portraits (the management team runs to eleven). */
 .team-blocks { --team-gap: clamp(1rem, 2.2vw, 2rem); display: grid; gap: clamp(2.75rem, 5vw, 3.5rem); }
 .team-block { min-width: 0; }
 .team-block__label { color: var(--accent); padding-bottom: 1rem; margin-bottom: clamp(1.5rem, 2.5vw, 2rem); border-bottom: 1px solid var(--rule); }
