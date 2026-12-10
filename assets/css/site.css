@@ -294,6 +294,66 @@ body.menu-open .logo__dark { opacity: 0; }
   writing-mode: vertical-rl; font-size: 0.66rem; letter-spacing: 0.22em; color: var(--ink-soft);
   display: inline-flex; align-items: center; gap: 0.8rem;
 }
+/* The side panel holds the latest insight brief, read in the browser's own PDF viewer. */
+.hero__side {
+  display: flex; flex-direction: column; width: 100%; max-width: 30rem; margin-top: 1rem;
+  background: var(--moon); color: var(--stripe);
+  border-radius: var(--r-photo); overflow: hidden;
+  box-shadow: 0 24px 60px -24px rgb(14 27 21 / 0.45);
+}
+.hero__side-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.1rem 1.25rem; border-bottom: 1px solid rgb(14 27 21 / 0.14);
+}
+.hero__side-kicker { display: block; margin-bottom: 0.4rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tiger-deep); }
+.hero__side-title { font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.05; color: var(--stripe); text-wrap: balance; }
+.hero__side-full {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--tiger-deep); text-decoration: underline; text-underline-offset: 0.3em;
+}
+.hero__side-full svg { flex: none; width: 0.85rem; height: 0.85rem; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.hero__side-full:hover { color: var(--stripe); }
+.hero__side-frame { position: relative; height: 520px; background: var(--stripe); }
+.hero__side-pdf { display: block; width: 100%; height: 100%; border: 0; }
+/* Where the browser can't show a PDF in the page, the cover stands in and opens the file. */
+.hero__side-cover { display: block; height: 100%; }
+.hero__side-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.hero__side-cover-cta { position: absolute; left: 1.25rem; bottom: 1.25rem; }
+.hero__side-frame.has-viewer .hero__side-cover { display: none; }
+/* In full screen the frame carries its own way out, for screens without an Esc key. */
+.hero__side-exit {
+  display: none; position: absolute; top: 1rem; right: 1rem; z-index: 1;
+  padding: 0.75rem 1.15rem; border-radius: 999px; background: var(--stripe); color: var(--moon);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  box-shadow: 0 0.75rem 1.5rem -0.75rem rgb(0 0 0 / 0.6);
+}
+.hero__side-frame:fullscreen .hero__side-exit { display: block; }
+/* Phones get a button that opens the brief in the browser instead of a cramped embed. */
+@media (max-width: 699px) {
+  .hero__side { display: none; }
+}
+@media (min-width: 700px) {
+  .hero__side-btn { display: none; }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+  .hero__side { max-width: 34rem; margin-top: 1.5rem; }
+}
+/* Below 1100px the panel stacks under the hero copy, so the scroll-out fade would hide it as visitors reach it. */
+@media (max-width: 1099px) {
+  html.motion .hero .hero__inner { opacity: 1; translate: none; }
+}
+@media (min-width: 1100px) {
+  .hero__inner {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+    grid-template-rows: repeat(5, auto); column-gap: clamp(2rem, 4vw, 4rem);
+    align-content: start;
+  }
+  .hero__inner > :not(.hero__side) { grid-column: 1; }
+  .hero__side { grid-column: 2; grid-row: 1 / -1; align-self: start; margin-top: 0; max-width: none; }
+  .hero__side-frame { height: min(560px, calc(100svh - var(--header) - 9rem)); }
+  .hero__scroll { display: none; }
+}
 .hero__scroll::after { content: ""; width: 1px; height: 3rem; background: currentColor; animation: cue 2s var(--ease) infinite; transform-origin: top; }
 @keyframes cue { 0%,100% { transform: scaleY(0.3); opacity: 0.3; } 50% { transform: scaleY(1); opacity: 1; } }
 

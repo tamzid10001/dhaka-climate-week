@@ -10,9 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <meta name="theme-color" content="#EDF1EA" />
   <link rel="icon" href="assets/logo/favicon.png" />
-  <link rel="stylesheet" href="assets/css/site.css?v=20261210a" />
+  <link rel="stylesheet" href="assets/css/site.css?v=20261210b" />
   <link rel="stylesheet" href="assets/css/motion.css?v=20261129b" />
-  <link rel="stylesheet" href="assets/css/world.css?v=20261210a" />
+  <link rel="stylesheet" href="assets/css/world.css?v=20261210b" />
   <link rel="stylesheet" href="assets/css/convenings.css?v=20261129e" />
   <script type="importmap">{ "imports": { "three": "./assets/vendor/three/three.module.min.js" } }</script>
   <script>
@@ -176,7 +176,24 @@
         <div class="hero__actions">
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSds3ZT3bNvf3Y4uW-AqKiGDjzBJgQ8xOqDbF0PFItae6AY4KQ/viewform" class="btn btn--tiger" target="_blank" rel="noopener noreferrer">Get involved <span class="arw" aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a>
           <a href="#about" class="btn btn--line">Explore the week</a>
+          <a href="assets/docs/finance-for-the-first-mile.pdf?v=20261210" class="btn btn--line hero__side-btn" target="_blank" rel="noopener">Read the Insight Brief <span class="arw" aria-hidden="true">↗</span><span class="sr-only"> (PDF, opens in a new tab)</span></a>
         </div>
+        <aside class="hero__side" aria-labelledby="brief-title" data-brief>
+          <div class="hero__side-head">
+            <div>
+              <span class="hero__side-kicker">Insight brief</span>
+              <h2 id="brief-title" class="display hero__side-title">Finance for the First Mile</h2>
+            </div>
+            <a class="hero__side-full" href="assets/docs/finance-for-the-first-mile.pdf?v=20261210" target="_blank" rel="noopener" data-brief-full><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 6V1.5H6M10 1.5h4.5V6M14.5 10v4.5H10M6 14.5H1.5V10"/></svg>Full screen<span class="sr-only"> view of the brief</span></a>
+          </div>
+          <div class="hero__side-frame" data-brief-frame>
+            <a class="hero__side-cover" href="assets/docs/finance-for-the-first-mile.pdf?v=20261210" target="_blank" rel="noopener">
+              <img src="assets/docs/finance-for-the-first-mile-cover.jpg" alt="Cover of Finance for the First Mile: five insights and eight action points on climate finance and adaptation in Bangladesh" width="800" height="1132" loading="lazy" decoding="async" />
+              <span class="btn btn--tiger btn--sm hero__side-cover-cta">Open the brief <span class="arw" aria-hidden="true">↗</span><span class="sr-only"> (PDF, opens in a new tab)</span></span>
+            </a>
+            <button type="button" class="hero__side-exit" data-brief-exit>Exit full screen</button>
+          </div>
+        </aside>
       </div>
       <span class="hero__scroll" aria-hidden="true">Scroll</span>
     </section>
@@ -938,6 +955,40 @@
     convModal.querySelector('[data-convenings-close]').addEventListener('click', () => convModal.close());
     convModal.addEventListener('click', e => { if (e.target === convModal) convModal.close(); });
     if (location.hash === '#pre-convenings') openConvenings();
+  </script>
+
+  <script>
+    // The hero's insight brief: the browser's own PDF viewer where it has one; elsewhere the cover, which links to the file.
+    (() => {
+      const brief = document.querySelector('[data-brief]');
+      if (!brief) return;
+      const frame = brief.querySelector('[data-brief-frame]');
+      const full = brief.querySelector('[data-brief-full]');
+      const file = full.getAttribute('href');
+      const shown = matchMedia('(min-width: 700px)');
+      let viewer = null;
+      const mount = () => {
+        if (viewer || !shown.matches || navigator.pdfViewerEnabled === false) return;
+        viewer = document.createElement('iframe');
+        viewer.className = 'hero__side-pdf';
+        viewer.title = 'Finance for the First Mile, insight brief (PDF)';
+        viewer.src = file + '#toolbar=0&navpanes=0&view=Fit';
+        frame.prepend(viewer);
+        frame.classList.add('has-viewer');
+      };
+      mount();
+      shown.addEventListener('change', mount);
+      // Full screen lifts the viewer over the whole screen. Without a viewer, or without the Fullscreen API, the link opens the PDF in a new tab.
+      full.addEventListener('click', e => {
+        if (!viewer || !document.fullscreenEnabled) return;
+        e.preventDefault();
+        frame.requestFullscreen().catch(() => window.open(file, '_blank', 'noopener'));
+      });
+      brief.querySelector('[data-brief-exit]').addEventListener('click', () => document.exitFullscreen());
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && frame.contains(document.activeElement)) full.focus({ preventScroll: true });
+      });
+    })();
   </script>
 
   <script>
