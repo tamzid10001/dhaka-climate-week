@@ -10,10 +10,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <meta name="theme-color" content="#EDF1EA" />
   <link rel="icon" href="assets/logo/favicon.png" />
-  <link rel="stylesheet" href="assets/css/site.css?v=20261210b" />
+  <link rel="stylesheet" href="assets/css/site.css?v=20261231" />
   <link rel="stylesheet" href="assets/css/motion.css?v=20261129b" />
   <link rel="stylesheet" href="assets/css/world.css?v=20261210b" />
   <link rel="stylesheet" href="assets/css/convenings.css?v=20261129e" />
+  <link rel="stylesheet" href="assets/css/journey.css" />
   <script type="importmap">{ "imports": { "three": "./assets/vendor/three/three.module.min.js" } }</script>
   <script>
     (function () {
@@ -111,6 +112,7 @@
         <img class="logo__dark" src="assets/logo/logo-primary-sm.png" alt="" aria-hidden="true" width="800" height="270" />
       </a>
       <nav class="nav" aria-label="Primary">
+        <a href="#journey" data-nav>Journey</a>
         <a href="#about" data-nav>About</a>
         <a href="#themes" data-nav>Themes</a>
         <a href="#agenda" data-nav>Programme</a>
@@ -134,6 +136,7 @@
 
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <nav class="mobile-menu__nav" aria-label="Mobile">
+      <a href="#journey">3D journey</a>
       <a href="#about">About</a>
       <a href="#themes">Themes</a>
       <a href="#agenda">Programme</a>
@@ -175,7 +178,8 @@
         </div>
         <div class="hero__actions">
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSds3ZT3bNvf3Y4uW-AqKiGDjzBJgQ8xOqDbF0PFItae6AY4KQ/viewform" class="btn btn--tiger" target="_blank" rel="noopener noreferrer">Get involved <span class="arw" aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a>
-          <a href="#about" class="btn btn--line">Explore the week</a>
+          <a href="#journey" class="btn btn--line">Explore in 3D <span class="arw" aria-hidden="true">↓</span></a>
+          <a class="btn btn--line" href="assets/journey/the-road-to-dhaka.mp4" data-watch aria-haspopup="dialog"><span class="film-play" aria-hidden="true"></span>Watch film</a>
           <a href="assets/docs/finance-for-the-first-mile.pdf?v=20261210" class="btn btn--line hero__side-btn" target="_blank" rel="noopener">Read the Insight Brief <span class="arw" aria-hidden="true">↗</span><span class="sr-only"> (PDF, opens in a new tab)</span></a>
         </div>
         <aside class="hero__side" aria-labelledby="brief-title" data-brief>
@@ -204,6 +208,61 @@
         <span>Youth-Led</span><span>24 Millions</span><span>Climate Frontline</span><span>Digital Sustainability</span><span>Smart Cities</span><span>Blue Economy</span><span>Clean Energy</span><span>Green Mobility</span><span>Climate Leadership</span>
       </div>
     </div>
+
+    <section class="journey" id="journey" aria-labelledby="journey-title" tabindex="-1">
+      <div class="wrap">
+        <div class="journey__bar">
+          <h2 class="display" id="journey-title">The road to Dhaka</h2>
+          <div class="journey__modes" role="group" aria-label="Journey view">
+            <button type="button" data-mode="world" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></svg>Global route
+            </button>
+            <button type="button" data-mode="local" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Dhaka venues
+            </button>
+          </div>
+          <a class="journey__film" href="assets/journey/the-road-to-dhaka.mp4" data-watch aria-haspopup="dialog"><span class="film-play" aria-hidden="true"></span>Watch film <span class="journey__length">1:40</span></a>
+        </div>
+        <div class="journey__stage">
+          <div class="journey__view" data-map>
+            <img class="journey__still" src="assets/journey/stop-0.webp" width="1020" height="750" alt="" loading="lazy" decoding="async" />
+            <canvas aria-hidden="true"></canvas>
+            <div data-pins aria-hidden="true"></div>
+            <button class="journey__reset" type="button" data-recenter hidden>Recenter</button>
+            <details class="journey__credits">
+              <summary title="Map credits">
+                <span class="sr-only">Map credits</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-5m0-3v-.25"/></svg>
+              </summary>
+              <p data-world-credit>Globe: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a></p>
+              <p data-city-credit hidden>© <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles</a><br>Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p>
+            </details>
+          </div>
+          <div class="journey__copy">
+            <div data-story aria-live="off" aria-atomic="true">
+              <p class="journey__place" data-place></p>
+              <h3 class="display" data-stop></h3>
+              <p class="journey__story" data-description></p>
+            </div>
+            <a class="journey__source" data-source target="_blank" rel="noopener noreferrer"><span></span> <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+            <div class="journey__visits" data-visits hidden></div>
+            <noscript>Follow the six-city route to Dhaka in the film, or <a href="#agenda">see the five-day programme</a>.</noscript>
+          </div>
+        </div>
+        <div class="journey__controls">
+          <div class="journey__transport" role="group" aria-label="Journey playback">
+            <button type="button" data-prev aria-label="Previous stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+            <button type="button" data-play aria-label="Pause journey">
+              <svg viewBox="0 0 24 24" aria-hidden="true" data-pause-icon><path d="M8 5V19M16 5V19" stroke-width="3.4"/></svg>
+              <span class="film-play" aria-hidden="true" data-play-icon hidden></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" data-repeat-icon hidden><path d="M3 11a9 9 0 1 1 2.2 7M3 4v7h7"/></svg>
+            </button>
+            <button type="button" data-next aria-label="Next stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7 7 7-7-7-7"/></svg></button>
+          </div>
+          <div class="journey__rail" role="group" aria-label="Journey stops" data-rail></div>
+        </div>
+      </div>
+    </section>
 
     <section class="statement">
       <svg class="deco deco--lily" style="right:6%; top:0.5rem;" aria-hidden="true"><use href="#ic-lily"/></svg>
@@ -387,6 +446,8 @@
             </svg>
             <span class="program__num">Day 01</span>
             <span class="program__theme">Climate Leadership &amp; Policy</span>
+            <span class="program__venue">Le Méridien Dhaka</span>
+            <a class="program__visit" href="#journey" data-day="1">View in 3D <span class="sr-only">· Day 1</span><span aria-hidden="true">→</span></a>
           </div>
           <div class="program__day">
             <svg class="program__icon" viewBox="0 0 48 48" aria-hidden="true">
@@ -395,6 +456,8 @@
             </svg>
             <span class="program__num">Day 02</span>
             <span class="program__theme">Youth, Innovation &amp; Future Leaders</span>
+            <span class="program__venue">BUET and Sir John Wilson School<br />Side events: ActionAid and BYLC</span>
+            <a class="program__visit" href="#journey" data-day="2">View in 3D <span class="sr-only">· Day 2</span><span aria-hidden="true">→</span></a>
           </div>
           <div class="program__day">
             <svg class="program__icon" viewBox="0 0 48 48" aria-hidden="true">
@@ -403,6 +466,8 @@
             </svg>
             <span class="program__num">Day 03</span>
             <span class="program__theme">Public–Private Partnerships</span>
+            <span class="program__venue">Crowne Plaza Dhaka Gulshan<br />Investment dinner at Crowne Plaza Dhaka Airport</span>
+            <a class="program__visit" href="#journey" data-day="3">View in 3D <span class="sr-only">· Day 3</span><span aria-hidden="true">→</span></a>
           </div>
           <div class="program__day">
             <svg class="program__icon" viewBox="0 0 48 48" aria-hidden="true">
@@ -412,6 +477,8 @@
             </svg>
             <span class="program__num">Day 04</span>
             <span class="program__theme">Climate Finance &amp; Green Investment</span>
+            <span class="program__venue">Crowne Plaza Dhaka Airport</span>
+            <a class="program__visit" href="#journey" data-day="4">View in 3D <span class="sr-only">· Day 4</span><span aria-hidden="true">→</span></a>
           </div>
           <div class="program__day">
             <svg class="program__icon" viewBox="0 0 48 48" aria-hidden="true">
@@ -420,6 +487,8 @@
             </svg>
             <span class="program__num">Day 05</span>
             <span class="program__theme">Nature, Culture &amp; Community</span>
+            <span class="program__venue">Crowne Plaza Dhaka Gulshan</span>
+            <a class="program__visit" href="#journey" data-day="5">View in 3D <span class="sr-only">· Day 5</span><span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -437,7 +506,7 @@
             <p class="lede head__lede">Leaders from policy, research, enterprise and the climate frontline. More names join as the programme takes shape.</p>
           </div>
         </div>
-        <div class="speakers-grid reveal">
+        <div class="speakers-grid">
           <article class="speaker">
             <div class="speaker__photo"><img src="assets/speakers/sandra-goldmark.jpg" alt="" width="810" height="810" loading="lazy" decoding="async" /></div>
             <h3 class="speaker__name">Sandra Goldmark</h3>
@@ -449,12 +518,6 @@
             <h3 class="speaker__name">Jonathan Foley</h3>
             <p class="speaker__role">Managing Director</p>
             <p class="speaker__org">Project Drawdown</p>
-          </article>
-          <article class="speaker">
-            <div class="speaker__photo"><img src="assets/speakers/shloka-nath.jpg" alt="" width="810" height="810" loading="lazy" decoding="async" /></div>
-            <h3 class="speaker__name">Shloka Nath</h3>
-            <p class="speaker__role">Former CEO</p>
-            <p class="speaker__org">Indian Climate Collaborative</p>
           </article>
           <article class="speaker">
             <div class="speaker__photo"><img src="assets/speakers/george-tsiatis.jpg" alt="" width="810" height="810" loading="lazy" decoding="async" /></div>
@@ -469,22 +532,22 @@
             <p class="speaker__org">University of Pennsylvania</p>
           </article>
           <article class="speaker">
-            <div class="speaker__photo"><img src="assets/speakers/nikhil-goveas.jpg" alt="" width="810" height="810" loading="lazy" decoding="async" /></div>
-            <h3 class="speaker__name">Nikhil Goveas</h3>
-            <p class="speaker__role">Food Specialist</p>
-            <p class="speaker__org">Indian Climate Collaborative</p>
+            <div class="speaker__photo"><img src="assets/speakers/priya-krishnamoorthy.webp" alt="" width="232" height="290" loading="lazy" decoding="async" /></div>
+            <h3 class="speaker__name">Priya Krishnamoorthy</h3>
+            <p class="speaker__role">Founder &amp; CEO</p>
+            <p class="speaker__org">200 Million Artisans</p>
           </article>
           <article class="speaker">
-            <div class="speaker__photo" style="--zoom: 1.18; --origin: 50% 18%"><img src="assets/speakers/bhawna-solanki.jpg" alt="" width="810" height="810" loading="lazy" decoding="async" /></div>
-            <h3 class="speaker__name">Bhawna Solanki</h3>
-            <p class="speaker__role">Lead Strategy and Partnership</p>
-            <p class="speaker__org">Beetle Regen Solutions</p>
+            <div class="speaker__photo"><img src="assets/speakers/neeraj-gupta.webp" alt="" width="600" height="750" loading="lazy" decoding="async" /></div>
+            <h3 class="speaker__name">Neeraj Gupta</h3>
+            <p class="speaker__role">Investment Associate Director</p>
+            <p class="speaker__org">GuarantCo (PIDG)</p>
           </article>
           <article class="speaker">
-            <div class="speaker__photo"><img src="assets/speakers/fahim-uddin-ahmed.jpg" alt="" width="810" height="810" loading="lazy" decoding="async" /></div>
-            <h3 class="speaker__name">Fahim Uddin Ahmed</h3>
-            <p class="speaker__role">Founder and CEO</p>
-            <p class="speaker__org">Garbagemen</p>
+            <div class="speaker__photo"><img src="assets/speakers/jie-xiao.webp" alt="" width="600" height="750" loading="lazy" decoding="async" /></div>
+            <h3 class="speaker__name">Jie Xiao</h3>
+            <p class="speaker__role">General Manager, China</p>
+            <p class="speaker__org">New Energy Nexus</p>
           </article>
           <article class="speaker">
             <div class="speaker__photo"><img src="assets/speakers/umamaheswaran-krishnan.png" alt="" width="200" height="200" loading="lazy" decoding="async" /></div>
@@ -503,6 +566,102 @@
             <h3 class="speaker__name">Saiyed Abdullah</h3>
             <p class="speaker__role">Special Assistant to the Prime Minister for Youth Employment</p>
             <p class="speaker__org">Prime Minister’s Office</p>
+          </article>
+          <article class="speaker">
+            <div class="speaker__photo"><img src="assets/speakers/kuo-jze-yi.webp" alt="" width="600" height="750" loading="lazy" decoding="async" /></div>
+            <h3 class="speaker__name">Professor Kuo Jze Yi</h3>
+            <p class="speaker__role">Assistant Professor</p>
+            <p class="speaker__org">The University of Hong Kong</p>
+          </article>
+          <article class="speaker">
+            <div class="speaker__photo"><img src="assets/speakers/akm-sohel.webp" alt="" width="600" height="750" loading="lazy" decoding="async" /></div>
+            <h3 class="speaker__name">AKM Sohel</h3>
+            <p class="speaker__role">Additional Secretary</p>
+            <p class="speaker__org">Economic Relations Division (ERD), Ministry of Finance</p>
+          </article>
+          <article class="speaker">
+            <div class="speaker__photo"><img src="assets/speakers/sm-zobaidul-kabir.webp" alt="" width="456" height="570" loading="lazy" decoding="async" /></div>
+            <h3 class="speaker__name">Dr. SM Zobaidul Kabir</h3>
+            <p class="speaker__role">Joint Chief (Joint Secretary)</p>
+            <p class="speaker__org">General Economics Division, Bangladesh Planning Commission</p>
+          </article>
+          <article class="speaker">
+            <div class="speaker__photo"><img src="assets/speakers/sebastian-groh.webp" alt="" width="600" height="750" loading="lazy" decoding="async" /></div>
+            <h3 class="speaker__name">Dr. Sebastian Groh</h3>
+            <p class="speaker__role">CEO &amp; Co-Founder</p>
+            <p class="speaker__org">SOLshare</p>
+          </article>
+          <article class="speaker">
+            <div class="speaker__photo"><img src="assets/speakers/matias-ignacio-lara.webp" alt="" width="240" height="300" loading="lazy" decoding="async" /></div>
+            <h3 class="speaker__name">Matias Ignacio Lara</h3>
+            <p class="speaker__role">Project Lead, The Fifth Element</p>
+            <p class="speaker__org">Club of Rome</p>
+          </article>
+          <article class="speaker">
+            <div class="speaker__photo"><img src="assets/speakers/syed-rashed-hussain.webp" alt="" width="600" height="750" loading="lazy" decoding="async" /></div>
+            <h3 class="speaker__name">Syed Rashed Hussain</h3>
+            <p class="speaker__role">CEO</p>
+            <p class="speaker__org">BRAC EPL Investments Ltd.</p>
+          </article>
+          <article class="speaker">
+            <div class="speaker__photo"><img src="assets/speakers/mohammed-jabed-emran.webp" alt="" width="600" height="750" loading="lazy" decoding="async" /></div>
+            <h3 class="speaker__name">Mohammed Jabed Emran</h3>
+            <p class="speaker__role">Chief Risk Officer</p>
+            <p class="speaker__org">IDCOL</p>
+          </article>
+          <article class="speaker">
+            <div class="speaker__photo"><img src="assets/speakers/rahat-bin-kamal.webp" alt="" width="320" height="400" loading="lazy" decoding="async" /></div>
+            <h3 class="speaker__name">Rahat Bin Kamal</h3>
+            <p class="speaker__role">Head of Investment &amp; General Manager, Power Division</p>
+            <p class="speaker__org">United Group</p>
+          </article>
+          <article class="speaker">
+            <div class="speaker__photo"><img src="assets/speakers/asm-marjan-nur.webp" alt="" width="320" height="400" loading="lazy" decoding="async" /></div>
+            <h3 class="speaker__name">A S M Marjan Nur</h3>
+            <p class="speaker__role">Climate &amp; Environment Adviser</p>
+            <p class="speaker__org">British High Commission, Dhaka (FCDO)</p>
+          </article>
+          <article class="speaker">
+            <div class="speaker__photo"><img src="assets/speakers/evan-hynes.webp" alt="" width="600" height="750" loading="lazy" decoding="async" /></div>
+            <h3 class="speaker__name">Evan Hynes</h3>
+            <p class="speaker__role">Co-Founder</p>
+            <p class="speaker__org">Climate Week Network</p>
+          </article>
+          <article class="speaker">
+            <div class="speaker__photo"><img src="assets/speakers/md-ibrahim-khalilullah.webp" alt="" width="600" height="750" loading="lazy" decoding="async" /></div>
+            <h3 class="speaker__name">Md Ibrahim Khalilullah</h3>
+            <p class="speaker__role">Co-Founder &amp; Executive Editor</p>
+            <p class="speaker__org">The Climate Watch</p>
+          </article>
+          <article class="speaker">
+            <div class="speaker__photo"><img src="assets/speakers/khairul-basher.webp" alt="" width="320" height="400" loading="lazy" decoding="async" /></div>
+            <h3 class="speaker__name">Khairul Basher</h3>
+            <p class="speaker__role">Director of Communications</p>
+            <p class="speaker__org">BRAC University</p>
+          </article>
+          <article class="speaker">
+            <div class="speaker__photo"><img src="assets/speakers/zulhaj-zubair.webp" alt="" width="480" height="600" loading="lazy" decoding="async" /></div>
+            <h3 class="speaker__name">Zulhaj Zubair</h3>
+            <p class="speaker__role">Senior Presenter</p>
+            <p class="speaker__org">Jamuna TV</p>
+          </article>
+          <article class="speaker">
+            <div class="speaker__photo"><img src="assets/speakers/jyotish-talukdar.webp" alt="" width="220" height="275" loading="lazy" decoding="async" /></div>
+            <h3 class="speaker__name">Jyotish Talukdar</h3>
+            <p class="speaker__role">CEO</p>
+            <p class="speaker__org">SFJ <span lang="ja">日本発支援</span> – Support From Japan</p>
+          </article>
+          <article class="speaker">
+            <div class="speaker__photo"><img src="assets/speakers/shreya-chakraborty.webp" alt="" width="600" height="750" loading="lazy" decoding="async" /></div>
+            <h3 class="speaker__name">Shreya Chakraborty</h3>
+            <p class="speaker__role">Country Focal Point</p>
+            <p class="speaker__org">IWMI Bangladesh</p>
+          </article>
+          <article class="speaker">
+            <div class="speaker__photo"><img src="assets/speakers/rudaba-khondker.webp" alt="" width="244" height="305" loading="lazy" decoding="async" /></div>
+            <h3 class="speaker__name">Dr. Rudaba Khondker</h3>
+            <p class="speaker__role">Country Director</p>
+            <p class="speaker__org">GAIN Bangladesh</p>
           </article>
           <article class="speaker speaker--more">
             <div class="speaker__photo speaker__more">
@@ -584,11 +743,19 @@
                 </div>
               </article>
               <article class="person">
+                <div class="person__photo"><img src="assets/team/tamzid.webp" alt="" width="536" height="536" loading="lazy" decoding="async" /></div>
+                <div class="person__text">
+                  <h4 class="person__name">Tamzid</h4>
+                  <p class="person__role">Co-convener</p>
+                  <p class="person__org">Dhaka Climate Week</p>
+                </div>
+              </article>
+              <article class="person person--chairman">
                 <div class="person__photo" style="--zoom: 1.12; --origin: 50% 14%"><img src="assets/team/sharmin-akter-shakila.jpg" alt="" width="810" height="810" loading="lazy" decoding="async" /></div>
                 <div class="person__text">
                   <h4 class="person__name">Sharmin Akter Shakila</h4>
-                  <p class="person__role">Research Associate</p>
-                  <p class="person__org">University of Bradford</p>
+                  <p class="person__role">Chairman</p>
+                  <p class="person__org">Mycellium</p>
                 </div>
               </article>
               <article class="person">
@@ -837,6 +1004,7 @@
         </div>
         <div>
           <h4>Explore</h4>
+          <p><a href="#journey">3D journey</a></p>
           <p><a href="#about">About</a></p>
           <p><a href="#themes">Themes</a></p>
           <p><a href="#agenda">Programme</a></p>
@@ -1014,7 +1182,7 @@
 
     function setActiveNav() {
       const y = window.scrollY + header.offsetHeight + 140;
-      let current = sections[0];
+      let current = null;
       sections.forEach(sec => { if (sec && sec.offsetTop <= y) current = sec; });
       navLinks.forEach(a => {
         a.classList.toggle('is-active', current && a.getAttribute('href') === '#' + current.id);
@@ -1063,12 +1231,33 @@
     }
 
   </script>
+  <dialog class="film" id="journey-film" aria-labelledby="film-title">
+    <div class="film__bar">
+      <h2 class="display" id="film-title">The road to Dhaka</h2>
+      <form method="dialog"><button type="submit" aria-label="Close film" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></form>
+    </div>
+    <video aria-label="The road to Dhaka: a journey to Dhaka Climate Week 2027" controls playsinline preload="none" poster="assets/journey/poster.webp" width="1920" height="1080">
+      <source src="assets/journey/the-road-to-dhaka.mp4" type="video/mp4" />
+      <track kind="captions" src="assets/journey/the-road-to-dhaka.vtt" srclang="en" label="English" />
+      <a href="assets/journey/the-road-to-dhaka.mp4">Download the film</a>
+    </video>
+    <div class="film__foot">
+      <a href="assets/journey/the-road-to-dhaka.mp4" download="Dhaka-Climate-Week-2027.mp4">Download MP4 <span aria-hidden="true">↓</span></a>
+      <details>
+        <summary>Film notes</summary>
+        <p>Our route connects six cities, not the order their events began. <a href="https://climateweeknetwork.org/dhaka" target="_blank" rel="noopener noreferrer">Dhaka Climate Week</a> takes place on 17–21 January 2027.</p>
+        <p>The <a href="https://www.fao.org/family-farming/detail/en/c/1615832/" target="_blank" rel="noopener noreferrer">floating gardens of southern Bangladesh</a> are a real farming practice. The people and river scenes are illustrations, not event footage. The venue models are enlarged for visibility.</p>
+        <p>Original score and synthetic English narration. <a href="assets/journey/the-road-to-dhaka.vtt" download>Download captions</a>.</p>
+      </details>
+    </div>
+  </dialog>
   <button class="sound" type="button" data-sound aria-pressed="false" aria-label="Play the sounds of the Sundarbans" hidden>
     <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
     <span data-sound-label>Sound off</span>
   </button>
 
   <script src="assets/js/motion.js?v=20261129b" defer></script>
-  <script type="module" src="assets/js/sundarbans/main.js?v=20261129b"></script>
+  <script type="module" src="assets/js/sundarbans/main.js?v=20261231"></script>
+  <script type="module" src="assets/js/journey/main.js"></script>
 </body>
 </html>
