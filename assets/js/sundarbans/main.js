@@ -417,15 +417,16 @@ function build(renderer, tier, Q) {
     cancelAnimationFrame(raf);
     raf = 0;
   }
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      stop();
-      sound.suspend();
-    } else {
-      run();
-      sound.resume();
-    }
-  });
+  // Avoid drawing two live 3D scenes together, or playing forest sounds over the film.
+  function syncPlayback() {
+    const quiet = document.hidden || document.getElementById('journey-film')?.open;
+    if (quiet || root.classList.contains('journey-active')) stop();
+    else run();
+    if (quiet) sound.suspend();
+    else sound.resume();
+  }
+  document.addEventListener('visibilitychange', syncPlayback);
+  document.addEventListener('journeychange', syncPlayback);
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
     lost = true;
@@ -438,9 +439,9 @@ function build(renderer, tier, Q) {
     lost = false;
     ready = false;
     warm = 0;
-    run();
+    syncPlayback();
   });
-  run();
+  syncPlayback();
 
   if (soundButton) {
     const label = soundButton.querySelector('[data-sound-label]');
